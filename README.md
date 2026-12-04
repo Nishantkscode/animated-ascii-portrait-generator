@@ -1,95 +1,134 @@
 # Animated ASCII Portrait Generator
 
-Turn any photo into a **living portrait made of glowing ASCII characters**. It decodes into
-place, breathes, blinks, follows your cursor with its eyes, and its hair sways in the wind.
-Built with plain **HTML5, CSS3, JavaScript and the Canvas API**: no libraries, no build step,
-no server, and **your photo never leaves your browser**.
+Turn any photo into a **living portrait made of glowing ASCII characters**. It decodes into place, breathes, blinks, follows your cursor with its eyes, and its hair sways in the wind.
 
-**Live demo:** _see the repository's "About" link (GitHub Pages)_
+Built with **HTML5, CSS3, JavaScript and the Canvas API**: no libraries, no build step, no server, and **your photo never leaves your browser**.
 
-## Screenshots
+## 🚀 Live Demo
 
-| Desktop (dark) | Desktop (paper) | Mobile |
+**[View Live Website](https://nishantkscode.github.io/animated-ascii-portrait-generator/)**
+
+**[View GitHub Repository](https://github.com/Nishantkscode/animated-ascii-portrait-generator)**
+
+## 📸 Screenshots
+
+| Desktop (Dark) | Desktop (Paper) | Mobile |
 |---|---|---|
 | ![Dark theme](docs/screenshots/desktop-dark.png) | ![Paper theme](docs/screenshots/desktop-paper.png) | ![Mobile](docs/screenshots/mobile.png) |
 
-## Features
+## ✨ Features
 
-- **Image upload and drag-and-drop** (JPG, PNG, WebP, GIF; up to 25 MB), with clear errors for invalid files
-- **Customization panel:** character density, brightness, contrast, glow
-- **Animation controls:** play/pause, speed (0.25x to 3x), replay the reveal
-- **Dark and paper themes**, remembered between visits and following your OS preference
-- **PNG export** of the current frame (button or `S`)
-- **Eye calibration:** three clicks enable blinking and eye-tracking for your own photo
-- Cinematic effects: decoding reveal, breathing, windblown hair strands, drifting ASCII
-  backdrop, film grain, cursor spotlight and ripples; respects "reduce motion"
-- Responsive layout for desktop, tablet and mobile; keyboard accessible
-- Works from `file://` too: just open `index.html`
+- **Image Upload and Drag-and-Drop:** Supports JPG, PNG, WebP and GIF files up to 25 MB, with clear errors for invalid files.
+- **Customization Panel:** Adjust character density, brightness, contrast and glow.
+- **Animation Controls:** Play/pause, speed control (0.25x to 3x), and replay the reveal.
+- **Dark and Paper Themes:** Themes are remembered between visits and follow your operating system preference.
+- **PNG Export:** Save the current frame using the export button or `S` shortcut.
+- **Eye Calibration:** Three clicks enable blinking and eye tracking for your own photo.
+- **Cinematic Effects:** Decoding reveal, breathing, windblown hair strands, drifting ASCII backdrop, film grain, cursor spotlight and ripples.
+- **Responsive Design:** Optimized for desktop, tablet and mobile devices.
+- **Accessibility:** Keyboard accessible and respects the reduced-motion preference.
+- **Browser-Based Processing:** Images are processed locally without uploading them to a server.
 
-## Technologies
+## 🛠️ Technologies
 
-HTML5, CSS3 (custom properties, grid, `color-mix`), vanilla JavaScript (ES2020), Canvas 2D API,
-FileReader, Drag and Drop API, ResizeObserver. Nothing to install.
+- HTML5
+- CSS3 (Custom Properties, Grid, `color-mix`)
+- Vanilla JavaScript (ES2020)
+- Canvas 2D API
+- FileReader API
+- Drag and Drop API
+- ResizeObserver API
 
-## Run it
+No external libraries or installation required.
 
-**Just open `index.html`** in Chrome, Edge, Firefox or Safari. Or serve the folder:
+## 💻 Run Locally
+
+**Simply open `index.html`** in Chrome, Edge, Firefox or Safari.
+
+Alternatively, serve the project folder using Python:
 
 ```bash
-python3 -m http.server 8000   # then visit http://localhost:8000
+python3 -m http.server 8000
 ```
 
-## Use your own portrait as the default (optional, private)
+Then visit:
 
-Browsers cannot read pixels of local image files directly, so a tiny Node script embeds the
-photo (Node.js, no packages):
+```text
+http://localhost:8000
+```
+
+## 🖼️ Use Your Own Portrait as the Default (Optional)
+
+Browsers cannot read pixels of local image files directly, so a small Node.js script embeds the photo without requiring additional packages.
 
 ```bash
 node tools/embed-photo.js my-photo.jpg
 ```
 
-This writes `js/my-portrait.js` (git-ignored) and adds a script tag for it to `index.html`.
-**Do not commit that tag or file if you publish the site** unless you want the photo public.
+This generates `js/my-portrait.js` (git-ignored) and adds a script tag for it to `index.html`.
+
+**Privacy note:** Do not commit the generated personal image or its script reference if you do not want your photo to become publicly accessible.
+
 The default site uses an original illustrated demo portrait, not a real person.
 
-## Controls and shortcuts
+## 🎮 Controls and Keyboard Shortcuts
 
 | Key | Action | Key | Action |
 |---|---|---|---|
-| `P` | Play / pause | `S` | Save PNG |
-| `T` | Switch theme | `R` | Replay reveal |
-| `C` | Calibrate eyes | `D` | Debug overlay |
+| `P` | Play / Pause | `S` | Save PNG |
+| `T` | Switch Theme | `R` | Replay Reveal |
+| `C` | Calibrate Eyes | `D` | Debug Overlay |
 
-Click or tap the portrait for a ripple; move the mouse for a spotlight and eye-tracking.
+Click or tap the portrait for a ripple effect. Move the mouse for a spotlight and eye-tracking interaction.
 
-## Project structure
+## 📁 Project Structure
 
+```text
+animated-ascii-portrait-generator/
+│
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── animated-ascii.js
+│   ├── app.js
+│   ├── portrait.js
+│   └── sample-portrait.js
+├── tools/
+│   └── embed-photo.js
+├── docs/
+│   └── screenshots/
+├── .nojekyll
+└── README.md
 ```
-index.html            Landing page + studio
-css/style.css         Site styles, themes, responsive layout
-js/animated-ascii.js  Rendering engine (photo -> ASCII, animation, export API)
-js/app.js             Control panel wiring
-js/portrait.js        Default settings
-js/sample-portrait.js Built-in demo illustration
-tools/embed-photo.js  Optional: embed a personal photo
-docs/screenshots/     README images
-```
 
-## Deployment (GitHub Pages)
+## 🌐 Deployment
 
-The site is fully static. Repository **Settings -> Pages -> Deploy from a branch ->
-`main` / `/ (root)`**. All asset paths are relative, so it works at
-`https://<user>.github.io/animated-ascii-portrait-generator/`. A `.nojekyll` file is included.
+The project is deployed using **GitHub Pages**.
 
-## Privacy
+- **Hosting:** GitHub Pages
+- **Deployment Source:** `main` branch
+- **Directory:** `/ (root)`
 
-Images are read with the FileReader API and drawn locally. Nothing is uploaded or stored.
-Only your theme choice is saved in `localStorage`.
+**Live Website:** [Animated ASCII Portrait Generator](https://nishantkscode.github.io/animated-ascii-portrait-generator/)
 
-## Attribution and license
+## 🔒 Privacy
 
-This project builds on the open-source **Animated ASCII Portrait** by its original contributors
-(see [@aiwithaarzoo](https://www.instagram.com/aiwithaarzoo/)). The original rendering engine is
-preserved; this version adds the landing page, customization panel, animation controls, theming,
-PNG export, responsive UI and tests. Released under the [MIT License](LICENSE); the original
-copyright notice is retained.
+- Images are read using the FileReader API and drawn locally.
+- Uploaded photographs are not sent to an external server.
+- Only your theme preference is saved in browser `localStorage`.
+- No account or backend is required.
+
+## 🙌 Attribution
+
+This project builds on the open-source **Animated ASCII Portrait** by its original contributors.
+
+Original contributor: [@aiwithaarzoo](https://www.instagram.com/aiwithaarzoo/).
+
+The original rendering engine is preserved. This version adds the landing page, customization panel, animation controls, theming, PNG export, responsive UI and tests.
+
+---
+
+**Developed by [Nishant Kumar Sharma](https://github.com/Nishantkscode)**
+
+⭐ If you like this project, consider giving the repository a star!
