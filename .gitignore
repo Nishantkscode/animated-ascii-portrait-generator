@@ -1,0 +1,24 @@
+# Personal photos and generated portraits: never commit these
+js/my-portrait.js
+my-portrait.js
+my-photo.*
+*.jpg
+*.jpeg
+*.heic
+*.webp
+*.gif
+*.bmp
+# Generated exports; only docs screenshots may be PNG
+*.png
+!docs/screenshots/*.png
+
+# Packaging and OS / editor noise
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+.env.*
